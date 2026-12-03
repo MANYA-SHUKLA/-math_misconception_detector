@@ -1,0 +1,376 @@
+/* [project]/src/styles/components/AnalysisCard.css [app-client] (css) */
+.analysis-card {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  background: linear-gradient(135deg, #fffffff2 0%, #f8fafcf2 100%);
+  border: 1px solid #ffffff4d;
+  border-radius: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  transition: all .3s;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 25px -3px #0000001a, 0 4px 6px -2px #0000000d, inset 0 1px #fffc;
+}
+
+.analysis-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px -5px #00000026, 0 10px 10px -5px #0000000a, inset 0 1px #fffc;
+}
+
+.card-floating-elements {
+  pointer-events: none;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.floating-icon {
+  opacity: .1;
+  font-size: 1.5rem;
+  animation: 8s ease-in-out infinite float-card;
+  position: absolute;
+}
+
+.floating-icon.icon-1 {
+  animation-delay: 0s;
+  top: 10%;
+  right: 10%;
+}
+
+.floating-icon.icon-2 {
+  animation-delay: 2s;
+  bottom: 20%;
+  left: 5%;
+}
+
+.floating-icon.icon-3 {
+  animation-delay: 4s;
+  top: 40%;
+  right: 5%;
+}
+
+@keyframes float-card {
+  0%, 100% {
+    transform: translateY(0)rotate(0)scale(1);
+  }
+
+  33% {
+    transform: translateY(-15px)rotate(5deg)scale(1.1);
+  }
+
+  66% {
+    transform: translateY(10px)rotate(-5deg)scale(.9);
+  }
+}
+
+.analysis-header {
+  z-index: 1;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.header-content {
+  background: url("data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"4\" viewBox=\"0 0 100 4\"><path fill=\"%233b82f6\" d=\"M0,2 L100,2\" stroke=\"%233b82f6\" stroke-width=\"2\" stroke-dasharray=\"4,4\"/></svg>") 0 100% / 100% 4px no-repeat;
+  padding-bottom: .5rem;
+}
+
+.analysis-title {
+  color: #1f2937;
+  background: linear-gradient(135deg, #1f2937 0%, #3b82f6 100%);
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  margin-bottom: .5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.student-statement {
+  color: #6b7280;
+  background: #3b82f60d;
+  border-left: 3px solid #3b82f64d;
+  border-radius: .375rem;
+  padding: .5rem;
+  font-size: .875rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.primary-misconception-section, .additional-misconceptions-section, .learning-recommendations-section {
+  z-index: 1;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.section-header {
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: 1rem;
+  display: flex;
+}
+
+.section-icon {
+  font-size: 1.25rem;
+}
+
+.section-title {
+  color: #1f2937;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.primary-misconception-section {
+  background: linear-gradient(135deg, #3b82f614 0%, #6366f114 100%);
+  border: 1px solid #3b82f633;
+  border-radius: .75rem;
+  padding: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.primary-misconception-section:before {
+  content: "";
+  background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+  width: 4px;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.misconception-content {
+  z-index: 1;
+  position: relative;
+}
+
+.misconception-header {
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: .75rem;
+  display: flex;
+}
+
+.misconception-name {
+  color: #1f2937;
+  flex: 1;
+  margin-right: 1rem;
+  font-size: .95rem;
+  font-weight: 600;
+}
+
+.confidence-badge {
+  white-space: nowrap;
+  border-radius: 9999px;
+  padding: .25rem .75rem;
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.confidence-high {
+  color: #dc2626;
+  background: #ef44441a;
+  border: 1px solid #ef44444d;
+}
+
+.confidence-medium {
+  color: #ea580c;
+  background: #f973161a;
+  border: 1px solid #f973164d;
+}
+
+.confidence-low {
+  color: #d97706;
+  background: #f59e0b1a;
+  border: 1px solid #f59e0b4d;
+}
+
+.misconception-description {
+  color: #4b5563;
+  margin-bottom: .75rem;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.misconception-meta {
+  color: #6b7280;
+  align-items: center;
+  gap: .5rem;
+  font-size: .75rem;
+  display: flex;
+}
+
+.meta-divider {
+  opacity: .5;
+}
+
+.additional-misconceptions-list {
+  flex-direction: column;
+  gap: 1rem;
+  display: flex;
+}
+
+.additional-misconception-item {
+  background: #ffffffb3;
+  border: 1px solid #0000001a;
+  border-radius: .5rem;
+  padding: 1rem;
+  transition: all .3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.additional-misconception-item:before {
+  content: "";
+  opacity: .7;
+  background: linear-gradient(135deg, #6b7280 0%, #9ca3af 100%);
+  width: 3px;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.additional-misconception-item:hover {
+  background: #ffffffe6;
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px #0000001a;
+}
+
+.learning-recommendations-section {
+  background: linear-gradient(135deg, #22c55e14 0%, #10b98114 100%);
+  border: 1px solid #22c55e33;
+  border-radius: .75rem;
+  padding: 1.25rem;
+}
+
+.recommendations-list {
+  flex-direction: column;
+  gap: .5rem;
+  display: flex;
+}
+
+.recommendation-item {
+  align-items: flex-start;
+  gap: .5rem;
+  padding: .5rem 0;
+  display: flex;
+}
+
+.recommendation-bullet {
+  color: #10b981;
+  flex-shrink: 0;
+  margin-top: .125rem;
+  font-size: 1.125rem;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.recommendation-text {
+  color: #374151;
+  flex: 1;
+  font-size: .875rem;
+  line-height: 1.4;
+}
+
+.analysis-details-section {
+  border-top: 1px solid #0000001a;
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+
+.details-grid {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: .75rem;
+  display: grid;
+}
+
+.detail-item {
+  align-items: center;
+  gap: .5rem;
+  font-size: .75rem;
+  display: flex;
+}
+
+.detail-label {
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.detail-value {
+  color: #374151;
+  font-weight: 600;
+}
+
+.quality-badge {
+  color: #3b82f6;
+  background: #3b82f61a;
+  border: 1px solid #3b82f633;
+  border-radius: .375rem;
+  padding: .25rem .5rem;
+  font-size: .7rem;
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(30px)scale(.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0)scale(1);
+  }
+}
+
+.analysis-card {
+  animation: .6s ease-out cardEntrance;
+}
+
+@media (max-width: 768px) {
+  .analysis-card {
+    margin-bottom: 1rem;
+    padding: 1rem;
+  }
+
+  .misconception-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .5rem;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+    gap: .5rem;
+  }
+
+  .floating-icon {
+    font-size: 1.25rem;
+  }
+}
+
+.confidence-badge, .quality-badge {
+  transition: all .3s;
+}
+
+.confidence-badge:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 8px #0003;
+}
+
+.analysis-card:after {
+  content: "";
+  pointer-events: none;
+  z-index: 0;
+  background: url("data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 20 20\"><circle fill=\"rgba(59,130,246,0.03)\" cx=\"10\" cy=\"10\" r=\"1\"/></svg>") 0 0 / 20px 20px, url("data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"40\" height=\"40\" viewBox=\"0 0 40 40\"><rect fill=\"rgba(99,102,241,0.02)\" width=\"20\" height=\"20\" x=\"10\" y=\"10\"/></svg>") 0 0 / 40px 40px;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/*# sourceMappingURL=src_styles_components_AnalysisCard_css_bad6b30c._.single.css.map*/
